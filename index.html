@@ -3,275 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>nicolas_dragozov :: portfolio</title>
+<title>Nicolas Dragozov · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #050805;
-    --panel: #0A0F0A;
-    --panel-alt: #0D140D;
-    --green: #3CFF6E;
-    --green-dim: #7FCB86;
-    --green-soft: #5C9C63;
-    --green-muted: #2A4A2E;
-    --green-border: #235128;
-    --glow: rgba(60,255,110,0.35);
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--green-dim);
-    font-family:'Share Tech Mono', monospace;
-    font-size:15px;
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-    position:relative;
-  }
-  body::before{
-    content:'';
-    position:fixed; inset:0; pointer-events:none; z-index:50;
-    background:repeating-linear-gradient(to bottom, rgba(60,255,110,0.035) 0px, rgba(60,255,110,0.035) 1px, transparent 1px, transparent 3px);
-  }
-  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
-  a{color:var(--green); text-decoration:none;}
-  a:hover{text-shadow:0 0 6px var(--glow);}
-  code{font-family:'Share Tech Mono', monospace; color:var(--green);}
-
-  @keyframes blink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
-  .cursor{display:inline-block; width:9px; height:1em; background:var(--green); margin-left:2px; vertical-align:-2px; animation:blink 1s step-end infinite;}
-  @media (prefers-reduced-motion:reduce){ .cursor{animation:none; opacity:1;} }
-
-  header.site{
-    position:sticky; top:0; z-index:20;
-    background:rgba(5,8,5,0.9);
-    border-bottom:1px solid var(--green-border);
-  }
-  header.site .wrap{
-    display:flex; justify-content:space-between; align-items:center;
-    height:52px;
-  }
-  .brand{font-size:15px; color:var(--green); letter-spacing:0.02em;}
-  nav.site-nav a{
-    font-size:13px; color:var(--green-soft); margin-left:20px;
-    border:1px solid var(--green-border); padding:4px 10px;
-  }
-  nav.site-nav a:first-child{margin-left:0;}
-  nav.site-nav a:hover{color:var(--green); border-color:var(--green); text-shadow:0 0 6px var(--glow);}
-
-  .hero{padding:80px 0 64px; border-bottom:1px solid var(--green-border);}
-  .prompt-line{font-size:13px; color:var(--green-soft); margin-bottom:14px;}
-  .prompt-line .sym{color:var(--green);}
-
-  .hero h1{
-    font-family:'VT323', monospace;
-    font-weight:400;
-    font-size:clamp(34px, 5.2vw, 52px);
-    line-height:1.15;
-    color:var(--green);
-    text-shadow:0 0 10px var(--glow);
-    max-width:18ch;
-  }
-  .hero p.subtitle{
-    margin-top:10px;
-    font-size:16px;
-    color:var(--green);
-    letter-spacing:0.02em;
-  }
-  .hero p.lede{
-    margin-top:20px;
-    max-width:60ch;
-    font-size:14.5px;
-    color:var(--green-dim);
-  }
-  .hero p.lede .hash{color:var(--green-soft);}
-  .hero .tags{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px;}
-  .hero .tags span{
-    font-size:12px;
-    color:var(--green-soft);
-    border:1px solid var(--green-border);
-    padding:4px 8px;
-  }
-
-  section{padding:56px 0;}
-  section.alt{background:var(--panel); border-top:1px solid var(--green-border); border-bottom:1px solid var(--green-border);}
-
-  h2.section-title{
-    font-family:'Share Tech Mono', monospace;
-    font-size:14px;
-    color:var(--green);
-    margin-bottom:32px;
-  }
-  h2.section-title .sym{color:var(--green-soft);}
-
-  .project{
-    border:1px solid var(--green-border);
-    background:var(--panel-alt);
-    margin-bottom:24px;
-  }
-  .project:last-child{margin-bottom:0;}
-  .project .titlebar{
-    display:flex; justify-content:space-between; align-items:center;
-    padding:8px 14px;
-    border-bottom:1px solid var(--green-border);
-    font-size:12px;
-    color:var(--green-soft);
-  }
-  .project .body{padding:20px 22px 22px;}
-  .project h3{
-    font-family:'VT323', monospace;
-    font-weight:400;
-    font-size:24px;
-    color:var(--green);
-    margin-bottom:12px;
-    letter-spacing:0.01em;
-  }
-  .project p{color:var(--green-dim); max-width:66ch; font-size:14px;}
-  .project p + p{margin-top:12px;}
-
-  .project .role{
-    font-size:13px;
-    color:var(--green-soft);
-    margin-top:16px;
-    padding:10px 12px;
-    border-left:2px solid var(--green-border);
-    background:rgba(60,255,110,0.03);
-  }
-  .project .role strong{color:var(--green); font-weight:400;}
-
-  .code-block{
-    margin-top:16px;
-    background:#020402;
-    border:1px solid var(--green-border);
-    padding:14px 16px;
-    font-family:'Share Tech Mono', monospace;
-    font-size:12.5px;
-    line-height:1.65;
-    overflow-x:auto;
-    color:var(--green-dim);
-  }
-  .code-block .cm{color:var(--green-soft);}
-  .code-block .kw{color:#8FE0A0;}
-  .code-block .fn{color:var(--green);}
-
-  .video-note{margin-top:14px; font-size:12.5px; color:var(--green-soft);}
-  .video-note .sym{color:var(--green-border);}
-
-  .tagrow{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;}
-  .tagrow span{
-    font-size:11.5px;
-    color:var(--green-soft);
-    border:1px solid var(--green-border);
-    padding:3px 8px;
-  }
-
-  .skills-grid{display:grid; grid-template-columns:1fr; gap:26px;}
-  @media (min-width:560px){ .skills-grid{grid-template-columns:1fr 1fr;} }
-  .skill-group h4{
-    font-size:12.5px;
-    color:var(--green-soft);
-    font-weight:400;
-    margin-bottom:12px;
-  }
-  .skill-group h4 .sym{color:var(--green-border);}
-
-  footer.site{padding:52px 0 60px;}
-  footer.site p{color:var(--green-dim); max-width:52ch; font-size:14px;}
-  .contact-links{margin-top:20px; display:flex; flex-wrap:wrap;}
-  .contact-links a{
-    font-size:13px; margin-right:16px;
-    border:1px solid var(--green-border); padding:6px 12px;
-  }
-  .contact-links a:last-child{margin-right:0;}
-  .contact-links a:hover{border-color:var(--green);}
-  .fine{margin-top:44px; font-size:12px; color:var(--green-soft);}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top">&gt; nicolas_dragozov<span class="cursor"></span></a>
+    <a class="brand" href="#top">Nicolas Dragozov</a>
     <nav class="site-nav">
-      <a href="#projects">projects</a>
-      <a href="#skills">skills</a>
-      <a href="#contact">contact</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="prompt-line"><span class="sym">guest@dragozov</span>:~$ whoami</div>
+    <div class="eyebrow">Portfolio</div>
     <h1>Nicolas Dragozov</h1>
-    <p class="subtitle">Physics @ USC &nbsp;//&nbsp; computational modeling + software</p>
-    <p class="lede"><span class="hash">#</span> Physics undergraduate at USC working across two kinds of engineering: computational models validated rigorously enough to trust, and physical systems &mdash; wiring, sensors, motors &mdash; with zero tolerance for error.</p>
+    <p class="subtitle">Physics @ USC &nbsp;·&nbsp; computational modeling + software</p>
+    <p class="lede">Physics undergraduate at USC working across two kinds of engineering: computational models validated rigorously enough to trust, and physical systems &mdash; wiring, sensors, motors &mdash; with zero tolerance for error.</p>
     <div class="tags">
-      <span>[Python]</span>
-      <span>[NumPy/SciPy]</span>
-      <span>[Wire harness design]</span>
-      <span>[Arduino]</span>
-      <span>[Numerical methods]</span>
+      <span>Python</span>
+      <span>NumPy / SciPy</span>
+      <span>Wire harness design</span>
+      <span>Arduino</span>
+      <span>Numerical methods</span>
     </div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <h2 class="section-title"><span class="sym">$</span> ls ./projects/</h2>
+    <h2 class="section-title">Projects</h2>
 
     <div class="project">
-      <div class="titlebar">
-        <span>usc_racing/electronics/</span>
-        <span>aug2026&ndash;present</span>
+      <div class="meta">2026</div>
+      <h3>Joystick-Controlled DC Motor (Arduino)</h3>
+      <p>Built a system where an analog joystick controls both speed and direction of a DC motor through an L293D driver. Ran into a classic embedded-systems problem along the way: the motor would stall at low input values instead of turning, because the PWM signal wasn't strong enough to overcome its static friction.</p>
+      <p>Fixed it by scaling the PWM output smoothly with <code>map()</code> instead of stepping through fixed brackets, adding a dead zone so the motor doesn't jitter at rest, and setting a minimum PWM floor so it reliably starts moving right as it leaves the dead zone.</p>
+      <div class="role"><strong>Role:</strong> independent build and debug &mdash; diagnosed the stall as a torque/PWM issue, not a wiring issue, and rewrote the control logic.</div>
+      <div class="tagrow">
+        <span>Arduino</span><span>C++</span><span>PWM control</span><span>L293D</span><span>Embedded systems</span>
       </div>
-      <div class="body">
-        <h3>Wire Harness Design &amp; Electronics Integration</h3>
-        <p>Own the wire harness connecting the race car's electronics enclosure to the engine control system &mdash; the layer that powers every onboard sensor and electrical component. Use RapidHarness to plan and document schematics, then construct and install the harnesses by hand.</p>
-        <div class="role"><strong>role:</strong> individual ownership of the vehicle's wiring, end to end &mdash; planning through physical installation.</div>
-        <div class="tagrow">
-          <span>[RapidHarness]</span><span>[Wire harness design]</span><span>[Sensor integration]</span><span>[Hands-on hardware]</span>
-        </div>
-      </div>
+      <a class="btn" href="projects/joystick-motor.html">View project details &rarr;</a>
     </div>
 
     <div class="project">
-      <div class="titlebar">
-        <span>joystick_motor_control.ino</span>
-        <span>2026</span>
+      <div class="meta">Mar 2026 &ndash; May 2026</div>
+      <h3>Thermal Cooling with Insulation Model</h3>
+      <p>Built a Python simulation modeling how an insulated object loses heat over time, accounting for conduction, convection, and radiation. Rather than trust a single numerical method, I hand-coded a Runge-Kutta integrator and cross-validated it against SciPy's solver before relying on either.</p>
+      <p>Used the validated model to solve a constrained optimization problem, tuning the design to hit a target performance within a tight tolerance, and documented the full process in a technical report.</p>
+      <div class="role"><strong>Role:</strong> sole developer &mdash; model, validation, and optimization were all independent work.</div>
+      <div class="tagrow">
+        <span>Python</span><span>NumPy</span><span>SciPy</span><span>ODE modeling</span><span>Constrained optimization</span>
       </div>
-      <div class="body">
-        <h3>Joystick-Controlled DC Motor (Arduino)</h3>
-        <p>Built a system where an analog joystick controls both speed and direction of a DC motor through an L293D driver. Ran into a classic embedded-systems problem along the way: the motor would stall at low input values instead of turning, because the PWM signal wasn't strong enough to overcome its static friction.</p>
-        <p>Fixed it by scaling the PWM output smoothly with <code>map()</code> instead of stepping through fixed brackets, adding a dead zone so the motor doesn't jitter at rest, and setting a minimum PWM floor so it reliably starts moving right as it leaves the dead zone.</p>
-        <div class="role"><strong>role:</strong> independent build and debug &mdash; diagnosed the stall as a torque/PWM issue, not a wiring issue, and rewrote the control logic.</div>
-        <div class="code-block"><span class="cm">// core fix &mdash; smooth scaling with a minimum PWM floor</span><br>
-<span class="kw">int</span> pwm = <span class="fn">map</span>(y, deadZoneLow, 0, minPWM, 255);<br>
-<span class="fn">analogWrite</span>(ENABLE, pwm);</div>
-<div class="tagrow">
-          <span>[Arduino]</span><span>[C++]</span><span>[PWM control]</span><span>[L293D]</span><span>[Embedded systems]</span>
-        </div>
-        <div class="tagrow"><a href="https://www.linkedin.com/in/nicolas-dragozov-a3563b24a/details/projects/" target="_blank" rel="noopener">[view on linkedin]</a></div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="titlebar">
-        <span>thermal_cooling_model/</span>
-        <span>mar2026&ndash;may2026</span>
-      </div>
-      <div class="body">
-        <h3>Thermal Cooling with Insulation Model</h3>
-        <p>Built a Python simulation modeling how an insulated object loses heat over time, accounting for conduction, convection, and radiation. Rather than trust a single numerical method, I hand-coded a Runge-Kutta integrator and cross-validated it against SciPy's solver before relying on either.</p>
-        <p>Used the validated model to solve a constrained optimization problem, tuning the design to hit a target performance within a tight tolerance, and documented the full process in a technical report.</p>
-        <div class="role"><strong>role:</strong> sole developer &mdash; model, validation, and optimization were all independent work.</div>
-        <div class="tagrow">
-          <span>[Python]</span><span>[NumPy]</span><span>[SciPy]</span><span>[ODE modeling]</span><span>[Constrained optimization]</span>
-        </div>
-        <div class="tagrow"><a href="https://www.linkedin.com/in/nicolas-dragozov-a3563b24a/details/projects/" target="_blank" rel="noopener">[view on linkedin]</a></div>
-      </div>
+      <a class="btn" href="projects/thermal-model.html">View project details &rarr;</a>
     </div>
 
   </div>
@@ -279,30 +71,30 @@
 
 <section class="alt" id="skills">
   <div class="wrap">
-    <h2 class="section-title"><span class="sym">$</span> cat skills.txt</h2>
+    <h2 class="section-title">Skills</h2>
     <div class="skills-grid">
       <div class="skill-group">
-        <h4><span class="sym">##</span> languages &amp; currently developing</h4>
+        <h4>Languages</h4>
         <div class="tagrow">
-          <span>[Python]</span><span>[Java]</span><span>[C, introductory]</span><span>[Arduino, developing]</span>
+          <span>Python</span><span>Java</span><span>C (introductory)</span><span>Arduino (developing)</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4><span class="sym">##</span> tools</h4>
+        <h4>Tools</h4>
         <div class="tagrow">
-          <span>[NumPy]</span><span>[SciPy]</span><span>[Matplotlib]</span><span>[GitHub]</span><span>[RapidHarness]</span><span>[VS Code]</span>
+          <span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>GitHub</span><span>RapidHarness</span><span>VS Code</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4><span class="sym">##</span> techniques</h4>
+        <h4>Techniques</h4>
         <div class="tagrow">
-          <span>[Numerical methods]</span><span>[ODE modeling]</span><span>[Constrained optimization]</span><span>[Data visualization]</span>
+          <span>Numerical methods</span><span>ODE modeling</span><span>Constrained optimization</span><span>Data visualization</span>
         </div>
       </div>
       <div class="skill-group">
-        <h4><span class="sym">##</span> hands-on / hardware</h4>
+        <h4>Hands-on / hardware</h4>
         <div class="tagrow">
-          <span>[Wire harness design]</span><span>[Sensor integration]</span><span>[PWM motor control]</span>
+          <span>Wire harness design</span><span>Sensor integration</span><span>PWM motor control</span>
         </div>
       </div>
     </div>
@@ -311,14 +103,14 @@
 
 <footer class="site" id="contact">
   <div class="wrap">
-    <h2 class="section-title"><span class="sym">$</span> ./contact.sh</h2>
+    <h2 class="section-title">Contact</h2>
     <p>Open to internship conversations, collaboration, or just talking through a project. Reach out directly or connect on LinkedIn.</p>
     <div class="contact-links">
-      <a href="mailto:nik.dragozov@gmail.com">[email]</a>
-      <a href="https://linkedin.com/in/nicolas-dragozov-a3563b24a" target="_blank" rel="noopener">[linkedin]</a>
-      <a href="resume.pdf" target="_blank">[resume]</a>
+      <a href="mailto:nik.dragozov@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/nicolas-dragozov-a3563b24a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" target="_blank">Resume</a>
     </div>
-    <p class="fine">// Los Angeles, California :: Physics, University of Southern California</p>
+    <p class="fine">Los Angeles, California · Physics, University of Southern California</p>
   </div>
 </footer>
 

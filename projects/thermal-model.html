@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thermal Cooling Model · Nicolas Dragozov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nicolas Dragozov</a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="detail-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">&larr; Back to projects</a>
+    <h1>Thermal Cooling with Insulation Model</h1>
+    <div class="meta">Python · Mar 2026 &ndash; May 2026 · Sole developer</div>
+    <div class="tagrow">
+      <span>Python</span><span>NumPy</span><span>SciPy</span><span>ODE modeling</span><span>Constrained optimization</span>
+    </div>
+  </div>
+</div>
+
+<article class="detail">
+  <div class="wrap">
+
+    <section>
+      <h2>Overview</h2>
+      <p>A Python simulation of how an insulated object loses heat over time, accounting for conduction through the insulation, convection at the surface, and radiation to the surroundings.</p>
+    </section>
+
+    <section>
+      <h2>Validation</h2>
+      <p>Rather than trust a single numerical method, I hand-coded a Runge-Kutta integrator and cross-validated it against SciPy's ODE solver. Only once both agreed did I rely on the model for design decisions.</p>
+    </section>
+
+    <section>
+      <h2>Optimization</h2>
+      <p>With the validated model, I solved a constrained optimization problem &mdash; tuning the design so it hit a target performance within a tight tolerance.</p>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <div class="placeholder">Plots (temperature vs. time, RK vs. SciPy comparison) go here.</div>
+    </section>
+
+    <section>
+      <h2>Source code</h2>
+      <div class="placeholder">Python code (Runge-Kutta integrator, model, optimizer) goes here.</div>
+    </section>
+
+    <section>
+      <h2>Technical report</h2>
+      <div class="placeholder">Link to the technical report (PDF) goes here.</div>
+    </section>
+
+  </div>
+</article>
+
+</body>
+</html>

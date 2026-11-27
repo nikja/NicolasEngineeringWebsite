@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joystick-Controlled DC Motor · Nicolas Dragozov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nicolas Dragozov</a>
+    <nav class="site-nav">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="detail-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">&larr; Back to projects</a>
+    <h1>Joystick-Controlled DC Motor</h1>
+    <div class="meta">Arduino · 2026 · Independent project</div>
+    <div class="tagrow">
+      <span>Arduino</span><span>C++</span><span>PWM control</span><span>L293D</span><span>Embedded systems</span>
+    </div>
+  </div>
+</div>
+
+<article class="detail">
+  <div class="wrap">
+
+    <section>
+      <h2>Overview</h2>
+      <p>An analog joystick controls both the speed and direction of a DC motor through an L293D H-bridge motor driver. Pushing the stick forward or back sets the direction, and how far it's pushed sets the speed.</p>
+    </section>
+
+    <section>
+      <h2>The problem</h2>
+      <p>At low joystick inputs, the motor would stall and hum instead of turning. The PWM duty cycle at those inputs wasn't delivering enough torque to overcome the motor's static friction, so small stick movements produced no motion at all.</p>
+      <p>Diagnosing it as a torque/PWM issue rather than a wiring fault was the key step &mdash; the wiring was correct, but the control logic was mapping small inputs to duty cycles the motor physically couldn't respond to.</p>
+    </section>
+
+    <section>
+      <h2>The fix</h2>
+      <ul>
+        <li><strong>Smooth scaling:</strong> replaced fixed speed brackets with <code>map()</code> so PWM scales continuously with stick position.</li>
+        <li><strong>Dead zone:</strong> ignores small readings around center so the motor doesn't jitter at rest.</li>
+        <li><strong>Minimum PWM floor:</strong> as soon as the input leaves the dead zone, output starts at a duty cycle high enough to break static friction.</li>
+      </ul>
+      <div class="code-block"><span class="cm">// core fix — smooth scaling with a minimum PWM floor</span>
+<span class="kw">int</span> pwm = <span class="fn">map</span>(y, deadZoneLow, <span class="num">0</span>, minPWM, <span class="num">255</span>);
+<span class="fn">analogWrite</span>(ENABLE, pwm);</div>
+    </section>
+
+    <section>
+      <h2>Full source code</h2>
+      <div class="placeholder">Full Arduino sketch (.ino) goes here.</div>
+    </section>
+
+    <section>
+      <h2>Wiring &amp; build photos</h2>
+      <div class="placeholder">Circuit diagram and photos of the build go here.</div>
+    </section>
+
+  </div>
+</article>
+
+</body>
+</html>
