@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joystick-Controlled DC Motor · Nicolas Dragozov</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B1120'/%3E%3Ctext x='50' y='67' font-size='46' font-family='monospace' font-weight='700' fill='%2360A5FA' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,18 +14,21 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../index.html">Nicolas Dragozov</a>
+    <a class="brand" href="../index.html">
+      <span class="dots"><span></span><span></span><span></span></span>
+      nicolas@dragozov:~$
+    </a>
     <nav class="site-nav">
-      <a href="../index.html#projects">Projects</a>
-      <a href="../index.html#skills">Skills</a>
-      <a href="../index.html#contact">Contact</a>
+      <a href="../index.html#projects">./projects</a>
+      <a href="../index.html#skills">./skills</a>
+      <a href="../index.html#contact">./contact</a>
     </nav>
   </div>
 </header>
 
 <div class="detail-hero">
   <div class="wrap">
-    <a class="back" href="../index.html#projects">&larr; Back to projects</a>
+    <a class="back" href="../index.html#projects"><span class="prompt">$</span>cd ../projects</a>
     <h1>Joystick-Controlled DC Motor</h1>
     <div class="meta">Arduino · 2026 · Independent project</div>
     <div class="tagrow">
@@ -54,9 +58,12 @@
         <li><strong>Dead zone:</strong> ignores small readings around center so the motor doesn't jitter at rest.</li>
         <li><strong>Minimum PWM floor:</strong> as soon as the input leaves the dead zone, output starts at a duty cycle high enough to break static friction.</li>
       </ul>
-      <div class="code-block"><span class="cm">// core fix — smooth scaling with a minimum PWM floor</span>
+      <div class="code-window">
+        <div class="code-bar"><span class="dots"><span></span><span></span><span></span></span><span class="filename">motor_control.ino</span></div>
+        <div class="code-block"><span class="cm">// core fix — smooth scaling with a minimum PWM floor</span>
 <span class="kw">int</span> pwm = <span class="fn">map</span>(y, deadZoneLow, <span class="num">0</span>, minPWM, <span class="num">255</span>);
 <span class="fn">analogWrite</span>(ENABLE, pwm);</div>
+      </div>
     </section>
 
     <section>
