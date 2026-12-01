@@ -30,6 +30,7 @@ body{
 }
 .wrap{max-width:780px; margin:0 auto; padding:0 24px;}
 a{color:var(--blue); text-decoration:none;}
+img{max-width:100%; height:auto;}
 a:hover{color:#93C5FD;}
 code, .mono{font-family:'JetBrains Mono', ui-monospace, monospace;}
 p code{font-size:0.9em; color:var(--text); background:var(--panel-2); padding:1px 6px; border-radius:4px;}
