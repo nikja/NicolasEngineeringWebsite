@@ -73,8 +73,8 @@
       <div class="winbar"><span class="dots"><span></span><span></span><span></span></span><span class="filename">thermal_model.py</span></div>
       <div class="meta">Mar 2026 &ndash; May 2026</div>
       <h3>Thermal Cooling with Insulation Model</h3>
-      <p>Built a Python simulation modeling how an insulated object loses heat over time, accounting for conduction, convection, and radiation. Rather than trust a single numerical method, I hand-coded a Runge-Kutta integrator and cross-validated it against SciPy's solver before relying on either.</p>
-      <p>Used the validated model to solve a constrained optimization problem, tuning the design to hit a target performance within a tight tolerance, and documented the full process in a technical report.</p>
+      <p>Built a Python ODE model of how an insulated object loses heat over time, combining conduction, convection, nonlinear Stefan&ndash;Boltzmann radiation and a daily ambient-temperature cycle. Rather than trust a single numerical method, I hand-coded an RK4 integrator and confirmed its O(h<sup>4</sup>) convergence against a high-accuracy SciPy reference.</p>
+      <p>Then used the validated model to solve a constrained design problem with L-BFGS-B, finding the insulation thickness and surface area (21.17&nbsp;cm, 7.21&nbsp;m&sup2;) that bring the object to exactly 37&nbsp;&deg;C after one hour, within 1&nbsp;mK.</p>
       <div class="role"><strong>Role:</strong> sole developer &mdash; model, validation, and optimization were all independent work.</div>
       <div class="tagrow">
         <span>Python</span><span>NumPy</span><span>SciPy</span><span>ODE modeling</span><span>Constrained optimization</span>
@@ -92,13 +92,13 @@
       <div class="skill-group">
         <h4>Languages</h4>
         <div class="tagrow">
-          <span>Python</span><span>Java</span><span>C (introductory)</span><span>Arduino (developing)</span>
+          <span>Python</span><span>Java</span><span>C</span><span>Arduino (C++)</span>
         </div>
       </div>
       <div class="skill-group">
         <h4>Tools</h4>
         <div class="tagrow">
-          <span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>GitHub</span><span>RapidHarness</span><span>VS Code</span>
+          <span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>GitHub</span><span>Jupyter</span><span>RapidHarness</span><span>VS Code</span>
         </div>
       </div>
       <div class="skill-group">

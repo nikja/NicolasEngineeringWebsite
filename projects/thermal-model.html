@@ -32,8 +32,9 @@
     <h1>Thermal Cooling with Insulation Model</h1>
     <div class="meta">Python · Mar 2026 &ndash; May 2026 · Sole developer</div>
     <div class="tagrow">
-      <span>Python</span><span>NumPy</span><span>SciPy</span><span>ODE modeling</span><span>Constrained optimization</span>
+      <span>Python</span><span>NumPy</span><span>SciPy</span><span>ODE modeling</span><span>Runge-Kutta</span><span>Constrained optimization</span>
     </div>
+    <a class="btn" href="https://github.com/nikja/thermal-cooling-model" target="_blank" rel="noopener">View code on GitHub &rarr;</a>
   </div>
 </div>
 
@@ -42,32 +43,68 @@
 
     <section>
       <h2>Overview</h2>
-      <p>A Python simulation of how an insulated object loses heat over time, accounting for conduction through the insulation, convection at the surface, and radiation to the surroundings.</p>
+      <p>A 5&nbsp;kg aluminum object starts at 100&nbsp;&deg;C inside a layer of fiberglass insulation. The design question: <strong>what insulation thickness and outer surface area make it reach exactly 37&nbsp;&deg;C after one hour?</strong></p>
+      <p>To answer it I built a Python ODE model of transient heat loss with three loss channels: conduction through the insulation and convection at the surface (treated as resistances in series), plus nonlinear Stefan&ndash;Boltzmann radiation from the outer surface. The ambient temperature follows a sinusoidal daily cycle, so the ODE is non-autonomous.</p>
+      <figure class="fig">
+        <img src="img/thermal/fig7_optimized_trajectory.png" alt="Optimized and baseline cooling curves; the optimized curve hits 37 C at 60 minutes">
+        <figcaption>The optimized design (solid) hits the 37&nbsp;&deg;C target at exactly 60 minutes. The baseline design (dashed) misses by more than 16&nbsp;K.</figcaption>
+      </figure>
     </section>
 
     <section>
       <h2>Validation</h2>
-      <p>Rather than trust a single numerical method, I hand-coded a Runge-Kutta integrator and cross-validated it against SciPy's ODE solver. Only once both agreed did I rely on the model for design decisions.</p>
+      <p>Rather than trust one numerical method, I hand-coded a fixed-step 4th-order Runge&ndash;Kutta integrator and compared it against a high-accuracy reference solution from SciPy. On a log-log plot the error falls with slope &asymp;&nbsp;4.0, matching RK4's theoretical O(h<sup>4</sup>) convergence, until it reaches floating-point round-off near 10<sup>&minus;12</sup>&nbsp;K.</p>
+      <div class="code-window">
+        <div class="code-bar"><span class="dots"><span></span><span></span><span></span></span><span class="filename">rk4_solve()</span></div>
+        <div class="code-block"><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n_steps):
+    t = t_arr[i];  T = T_arr[i]
+    k1 = <span class="fn">dTdt</span>(t,       T,          params)
+    k2 = <span class="fn">dTdt</span>(t + h/<span class="num">2</span>, T + h*k1/<span class="num">2</span>, params)
+    k3 = <span class="fn">dTdt</span>(t + h/<span class="num">2</span>, T + h*k2/<span class="num">2</span>, params)
+    k4 = <span class="fn">dTdt</span>(t + h,   T + h*k3,   params)
+    T_arr[i+<span class="num">1</span>] = T + (h / <span class="num">6.0</span>) * (k1 + <span class="num">2</span>*k2 + <span class="num">2</span>*k3 + k4)</div>
+      </div>
+      <figure class="fig narrow">
+        <img src="img/thermal/fig6_rk4_convergence.png" alt="Log-log plot of RK4 error versus step size following the h^4 reference slope">
+        <figcaption>RK4 error against step size follows the O(h<sup>4</sup>) reference line, then flattens at machine precision.</figcaption>
+      </figure>
     </section>
 
     <section>
       <h2>Optimization</h2>
-      <p>With the validated model, I solved a constrained optimization problem &mdash; tuning the design so it hit a target performance within a tight tolerance.</p>
+      <p>I minimized J(L,&nbsp;A) = [T(1&nbsp;hr) &minus; 37&nbsp;&deg;C]&sup2;. A coarse 8&times;8 grid search gave a warm start, then bounded L-BFGS-B (<code>scipy.optimize.minimize</code>) refined it. Result: <strong>L* = 21.17&nbsp;cm, A* = 7.213&nbsp;m&sup2;</strong>, hitting the target with a residual under 1&nbsp;mK.</p>
+      <p>Mapping the full objective over a 40&times;40 grid showed a diagonal valley. Thick insulation with a large surface area matches thin insulation with a small area, because both act through the total thermal resistance. So the optimum is a curve of designs rather than a single point.</p>
+      <figure class="fig narrow">
+        <img src="img/thermal/fig4_objective_landscape.png" alt="Contour map of the objective function over insulation thickness and surface area, showing a diagonal valley">
+        <figcaption>Objective landscape J(L, A). The bright yellow band is the set of designs that hit the target.</figcaption>
+      </figure>
     </section>
 
     <section>
       <h2>Results</h2>
-      <div class="placeholder">Plots (temperature vs. time, RK vs. SciPy comparison) go here.</div>
+      <ul>
+        <li><strong>Radiation carries about 35% of the heat loss</strong> in the baseline design. With 5&nbsp;cm of insulation the outer surface stays only a few kelvin above ambient, so radiation behaves almost linearly here.</li>
+        <li><strong>The daily ambient cycle changes the result:</strong> compared with a constant-ambient model, it shifts the temperature by up to 2.5&nbsp;K over two hours.</li>
+        <li><strong>Thickness and surface area are the big levers:</strong> each moves the 1-hour temperature by about 65&nbsp;K across its range. Emissivity moves it by about 12&nbsp;K.</li>
+      </ul>
+      <figure class="fig">
+        <img src="img/thermal/fig1_temperature_vs_thickness.png" alt="Cooling curves for insulation thicknesses from 1 to 20 cm">
+        <figcaption>Cooling curves for insulation thicknesses from 1 to 20&nbsp;cm.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/thermal/fig2_heat_flux_decomposition.png" alt="Heat loss rate split into conduction plus convection and radiation over time">
+        <figcaption>Heat loss split into conduction + convection and radiation.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/thermal/fig5_sensitivity_sweeps.png" alt="Sensitivity of the 1-hour temperature to insulation thickness, surface area and emissivity">
+        <figcaption>Sensitivity of the 1-hour temperature to thickness, surface area and emissivity.</figcaption>
+      </figure>
     </section>
 
     <section>
       <h2>Source code</h2>
-      <div class="placeholder">Python code (Runge-Kutta integrator, model, optimizer) goes here.</div>
-    </section>
-
-    <section>
-      <h2>Technical report</h2>
-      <div class="placeholder">Link to the technical report (PDF) goes here.</div>
+      <p>The full Jupyter notebook (model, both solvers, convergence study, optimizer and all figures) is on GitHub, with a README explaining the method, results and limitations.</p>
+      <a class="btn" href="https://github.com/nikja/thermal-cooling-model" target="_blank" rel="noopener">github.com/nikja/thermal-cooling-model &rarr;</a>
     </section>
 
   </div>
